@@ -1,6 +1,5 @@
 /**
- * Script to fetch all Apify Actors from the API and compile them into a list
- * with affiliate links.
+ * Script to fetch all Apify Actors from the API and compile them into a list.
  */
 
 const https = require('https');
@@ -8,7 +7,6 @@ const fs = require('fs');
 const path = require('path');
 
 const API_BASE_URL = 'api.apify.com';
-const AFFILIATE_PARAM = '?fpr=p2hrc6';
 
 /**
  * Make HTTP GET request
@@ -83,24 +81,15 @@ async function fetchAllActors(limit = 100) {
                     title: actor.title || actor.name || 'Unknown',
                     description: actor.description || '',
                     url: actor.url || '',
-                    affiliate_url: '',
                     stats: actor.stats || {},
                     categories: actor.categories || [],
                     createdAt: actor.createdAt || '',
                     modifiedAt: actor.modifiedAt || ''
                 };
 
-                // Create affiliate URL
-                if (actorInfo.url) {
-                    // Check if URL already has query parameters
-                    const separator = actorInfo.url.includes('?') ? '&' : '?';
-                    actorInfo.affiliate_url = `${actorInfo.url}${separator}fpr=p2hrc6`;
-                } else {
-                    // Construct URL from username and name if URL is missing
-                    if (actorInfo.username && actorInfo.name) {
-                        actorInfo.url = `https://apify.com/${actorInfo.username}/${actorInfo.name}`;
-                        actorInfo.affiliate_url = `${actorInfo.url}?fpr=p2hrc6`;
-                    }
+                // Construct URL from username and name if URL is missing
+                if (!actorInfo.url && actorInfo.username && actorInfo.name) {
+                    actorInfo.url = `https://apify.com/${actorInfo.username}/${actorInfo.name}`;
                 }
 
                 allActors.push(actorInfo);
@@ -143,7 +132,7 @@ function saveToJSON(actors, filename = 'apify_actors.json') {
 }
 
 /**
- * Generate a markdown file with all actors and affiliate links
+ * Generate a markdown file with all actors and their links
  */
 function generateMarkdownList(actors, filename = 'APIFY_ACTORS.md') {
     let content = `# Apify Actors List\n\n`;
@@ -178,13 +167,13 @@ function generateMarkdownList(actors, filename = 'APIFY_ACTORS.md') {
         
         for (const actor of sortedActors) {
             const title = actor.title || actor.name || 'Unknown';
-            const affiliateUrl = actor.affiliate_url || actor.url || '';
+            const actorUrl = actor.url || '';
             const description = actor.description || '';
 
             if (description) {
-                content += `- **[${title}](${affiliateUrl})** - ${description}\n`;
+                content += `- **[${title}](${actorUrl})** - ${description}\n`;
             } else {
-                content += `- **[${title}](${affiliateUrl})**\n`;
+                content += `- **[${title}](${actorUrl})**\n`;
             }
         }
         content += '\n';
@@ -199,13 +188,13 @@ function generateMarkdownList(actors, filename = 'APIFY_ACTORS.md') {
         
         for (const actor of sortedUncategorized) {
             const title = actor.title || actor.name || 'Unknown';
-            const affiliateUrl = actor.affiliate_url || actor.url || '';
+            const actorUrl = actor.url || '';
             const description = actor.description || '';
 
             if (description) {
-                content += `- **[${title}](${affiliateUrl})** - ${description}\n`;
+                content += `- **[${title}](${actorUrl})** - ${description}\n`;
             } else {
-                content += `- **[${title}](${affiliateUrl})**\n`;
+                content += `- **[${title}](${actorUrl})**\n`;
             }
         }
         content += '\n';
@@ -221,7 +210,7 @@ function generateMarkdownList(actors, filename = 'APIFY_ACTORS.md') {
 }
 
 /**
- * Generate a simple text file with just names and affiliate URLs
+ * Generate a simple text file with just names and URLs
  */
 function generateSimpleList(actors, filename = 'apify_actors_simple.txt') {
     const sortedActors = actors.sort((a, b) => 
@@ -230,8 +219,8 @@ function generateSimpleList(actors, filename = 'apify_actors_simple.txt') {
     
     const lines = sortedActors.map(actor => {
         const title = actor.title || actor.name || 'Unknown';
-        const affiliateUrl = actor.affiliate_url || actor.url || '';
-        return `${title}|${affiliateUrl}`;
+        const actorUrl = actor.url || '';
+        return `${title}|${actorUrl}`;
     });
 
     const filePath = path.join(__dirname, '..', filename);

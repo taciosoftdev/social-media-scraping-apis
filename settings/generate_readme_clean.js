@@ -121,21 +121,6 @@ content += `<img src="https://img.shields.io/badge/Categories-${sortedCategories
 content += `<img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge&logo=check-circle" alt="Status">\n`;
 content += `<img src="https://img.shields.io/badge/Updated-Daily-brightgreen?style=for-the-badge&logo=clock" alt="Updated">\n\n`;
 content += `<br>\n\n`;
-content += `<p align="center">\n`;
-content += `<a href="https://trendshift.io/repositories/27223?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-27223" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/27223/daily?language=JavaScript" alt="#3 JavaScript Repository Of The Day | Trendshift" width="250" height="55"/></a>\n`;
-content += `<a href="https://trendshift.io/repositories/27223?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-27223" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/27223/weekly?language=JavaScript" alt="#12 JavaScript Repository Of The Week | Trendshift" width="250" height="55"/></a>\n`;
-content += `</p>\n\n`;
-content += `\n`;
-content += `---\n\n`;
-content += `### ⭐ Star This Repository\n\n`;
-content += `**If this API list has helped you, please consider giving it a star! ⭐**\n\n`;
-content += `*Your support helps others discover this valuable resource and keeps me motivated to maintain and update it regularly.*\n\n`;
-content += `<a href="https://github.com/YOUR_USERNAME/YOUR_REPO_NAME/stargazers" target="_blank"><img src="https://img.shields.io/github/stars/YOUR_USERNAME/YOUR_REPO_NAME?style=for-the-badge&logo=github&color=yellow&label=Stars" alt="GitHub Stars"></a>\n\n`;
-content += `---\n\n`;
-content += `### ☕ Support the Creator\n\n`;
-content += `**If this repo has helped you, consider buying me a coffee! ☕**\n\n`;
-content += `*Your support keeps me creating valuable repos and keeping everything up to date.*\n\n`;
-content += `<a href="https://buymeacoffee.com/viralwavestudio" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>\n\n`;
 content += `</div>\n\n`;
 
 content += `---\n\n`;
@@ -206,7 +191,7 @@ function generateCategoryReadme(categoryName, categoryActors, anchor) {
     // Add each actor as a table row
     for (const actor of sortedActors) {
         const title = actor.title || actor.name || 'Unknown';
-        const affiliateUrl = actor.affiliate_url || actor.url || '';
+        const actorUrl = actor.url || '';
         const description = actor.description || '';
         
         // Truncate descriptions at word boundaries
@@ -232,9 +217,9 @@ function generateCategoryReadme(categoryName, categoryActors, anchor) {
         const safeDescription = (shortDescription || '').replace(/\|/g, '&#124;').replace(/\n/g, ' ');
         
         if (safeDescription) {
-            categoryContent += `| [${cleanTitle}](${affiliateUrl}) | ${safeDescription} |\n`;
+            categoryContent += `| [${cleanTitle}](${actorUrl}) | ${safeDescription} |\n`;
         } else {
-            categoryContent += `| [${cleanTitle}](${affiliateUrl}) | - |\n`;
+            categoryContent += `| [${cleanTitle}](${actorUrl}) | - |\n`;
         }
     }
     
@@ -280,7 +265,7 @@ for (const category of sortedCategories) {
         (a.title || a.name || '').localeCompare(b.title || b.name || '')
     )) {
         const title = actor.title || actor.name || 'Unknown';
-        const affiliateUrl = actor.affiliate_url || actor.url || '';
+        const actorUrl = actor.url || '';
         const description = actor.description || '';
         
         // Truncate descriptions at word boundaries
@@ -306,9 +291,9 @@ for (const category of sortedCategories) {
         const safeDescription = (shortDescription || '').replace(/\|/g, '&#124;').replace(/\n/g, ' ');
         
         if (safeDescription) {
-            content += `| [${cleanTitle}](${affiliateUrl}) | ${safeDescription} |\n`;
+            content += `| [${cleanTitle}](${actorUrl}) | ${safeDescription} |\n`;
         } else {
-            content += `| [${cleanTitle}](${affiliateUrl}) | - |\n`;
+            content += `| [${cleanTitle}](${actorUrl}) | - |\n`;
         }
     }
     
@@ -332,7 +317,7 @@ if (uncategorized.length > 0) {
     
     for (const actor of sortedUncategorized) {
         const title = actor.title || actor.name || 'Unknown';
-        const affiliateUrl = actor.affiliate_url || actor.url || '';
+        const actorUrl = actor.url || '';
         const description = actor.description || '';
         
         const maxDescLength = 200;
@@ -356,9 +341,9 @@ if (uncategorized.length > 0) {
         const safeDescription = (shortDescription || '').replace(/\|/g, '&#124;').replace(/\n/g, ' ');
         
         if (safeDescription) {
-            content += `| [${cleanTitle}](${affiliateUrl}) | ${safeDescription} |\n`;
+            content += `| [${cleanTitle}](${actorUrl}) | ${safeDescription} |\n`;
         } else {
-            content += `| [${cleanTitle}](${affiliateUrl}) | - |\n`;
+            content += `| [${cleanTitle}](${actorUrl}) | - |\n`;
         }
     }
     content += `\n`;
@@ -369,7 +354,7 @@ content += `---\n\n`;
 // Usage section
 content += `## 🚀 How to Use\n\n`;
 content += `1. **Browse by Category** - Use the table of contents above to jump to any category\n`;
-content += `2. **Click Any API** - All links include affiliate tracking and take you to the Apify platform\n`;
+content += `2. **Click Any API** - Each link takes you to the API page on the Apify platform\n`;
 content += `3. **View Documentation** - Each API page has full documentation, examples, and pricing\n`;
 content += `4. **Run via API** - All actors can be run programmatically via Apify's API\n`;
 content += `5. **Schedule Runs** - Set up automated schedules for regular data collection\n\n`;
@@ -381,8 +366,7 @@ content += `## 📝 Notes\n\n`;
 content += `- ✅ All APIs are sorted alphabetically within their categories\n`;
 content += `- ✅ Descriptions are optimized for readability (truncated to ~150 characters)\n`;
 content += `- ✅ For full descriptions and details, visit the individual API pages\n`;
-content += `- ✅ This list is automatically generated from the Apify Store API\n`;
-content += `- ✅ All links include affiliate tracking (\`?fpr=p2hrc6\`)\n\n`;
+content += `- ✅ This list is automatically generated from the Apify Store API\n\n`;
 
 content += `---\n\n`;
 
